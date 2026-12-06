@@ -23,7 +23,7 @@
        ========================================================================= */
     :root {
       --bg-obsidian: #020305;
-      --glass-surface: rgba(8, 10, 14, 0.76);
+      --glass-surface: rgba(8, 10, 14, 0.74);
       --glass-border: rgba(255, 255, 255, 0.10);
       --glass-border-hover: rgba(255, 255, 255, 0.24);
       --ink-primary: #f2f2ef;
@@ -70,17 +70,31 @@
     #sky-canvas {
       position: fixed;
       inset: 0;
-      width: 100%;
-      height: 100%;
+      width: 100vw;
+      height: 100vh;
       z-index: 0;
       pointer-events: none;
       display: block;
+    }
+
+    /* 2px Rainbow Scroll-Progress Bar Fixed at Top */
+    #scroll-progress-bar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 2px;
+      width: 0%;
+      z-index: 100;
+      background: linear-gradient(90deg, #FF1E1E 0%, #FF8800 20%, #FFEE00 40%, #22DD22 60%, #0099FF 80%, #7733FF 100%);
+      pointer-events: none;
+      transition: width 0.08s linear;
     }
 
     /* Foreground Portfolio Shell above Canvas */
     #app-shell {
       position: relative;
       z-index: 2;
+      pointer-events: auto;
       background: transparent;
       min-height: 100vh;
     }
@@ -121,20 +135,8 @@
     }
 
     /* =========================================================================
-       2. 2PX RAINBOW SCROLL-PROGRESS BAR & MATTE OBSIDIAN GLASS SURFACES
+       2. MATTE OBSIDIAN GLASS SURFACES & BUTTONS
        ========================================================================= */
-    #scroll-progress-bar {
-      position: fixed;
-      top: 0;
-      left: 0;
-      height: 2px;
-      width: 0%;
-      z-index: 40;
-      background: linear-gradient(90deg, #FF1E1E 0%, #FF8800 20%, #FFEE00 40%, #33DD33 60%, #2299FF 80%, #7733FF 100%);
-      pointer-events: none;
-      transition: width 0.08s linear;
-    }
-
     .glass-nav {
       position: fixed;
       top: 0;
@@ -162,7 +164,6 @@
       transform: translateY(-2px);
     }
 
-    /* Primary Warm-White Editorial CTA */
     .btn-primary {
       background: #f2f2ef;
       border: 1px solid #f2f2ef;
@@ -179,7 +180,6 @@
       transform: scale(0.98);
     }
 
-    /* Secondary Matte Outline Button */
     .btn-outline {
       background: rgba(12, 14, 19, 0.76);
       border: 1px solid rgba(255, 255, 255, 0.14);
@@ -196,7 +196,6 @@
       transform: scale(0.98);
     }
 
-    /* Prominent Glowing Cyan/Emerald Live App CTA for File Beam */
     .btn-live-glow {
       background: #f2f2ef;
       border: 1px solid rgba(52, 211, 153, 0.75);
@@ -296,7 +295,7 @@
     }
 
     /* =========================================================================
-       5. AUDIO POPOVER (DESKTOP ANCHORED > 768px)
+       5. AUDIO POPOVER, EQUALIZER BARS & UI HELPERS
        ========================================================================= */
     #audio-backdrop {
       position: fixed;
@@ -317,7 +316,6 @@
       z-index: 60;
     }
 
-    /* Equalizer Bars */
     .eq-bar {
       width: 2.5px;
       height: 4px;
@@ -359,7 +357,6 @@
       transition: opacity 0.22s ease, transform 0.22s ease;
     }
 
-    /* Mobile-only UI helpers (hidden on desktop/laptop > 768px) */
     .mobile-sheet-handle {
       display: none;
     }
@@ -371,15 +368,13 @@
     }
 
     /* =========================================================================
-       6. MOBILE-ONLY OPTIMIZATIONS (STRICTLY <= 768px & MOBILE LANDSCAPE)
-       Desktop / Laptop (> 768px) layout, visuals, and canvas remain untouched.
+       6. MOBILE-ONLY OPTIMIZATIONS (<= 768px & <= 640px BOTTOM SHEETS)
        ========================================================================= */
     @media (max-width: 768px) {
       body.mobile-scroll-lock {
         overflow: hidden;
       }
 
-      /* Faster GPU compositing & higher text contrast over rainbow on phones */
       .glass-card {
         background: rgba(8, 10, 14, 0.86);
         backdrop-filter: blur(4px);
@@ -391,11 +386,6 @@
         -webkit-backdrop-filter: blur(6px);
       }
 
-      button:active,
-      a:active {
-        transform: scale(0.97);
-      }
-
       header .portfolio-container {
         gap: 0.375rem;
       }
@@ -403,7 +393,6 @@
         font-size: 0.85rem;
       }
 
-      /* Unobstructed top 38svh showcase window for sitting 28x28 Nyan Cat */
       .hero-canvas-window {
         height: 38svh;
         min-height: 230px;
@@ -426,7 +415,6 @@
         transition: opacity 0.25s ease;
       }
 
-      /* Thumb-friendly 2-column CTA grids on mobile */
       .hero-cta-group,
       .contact-cta-group {
         display: grid !important;
@@ -443,7 +431,37 @@
         width: 100%;
       }
 
-      /* Native-feeling mobile bottom sheets for Info, Project Deep-Dive & Audio */
+      #resume-drawer-panel {
+        width: 100% !important;
+        max-width: 100% !important;
+        border-left: none !important;
+      }
+      #resume-printable {
+        font-size: 0.875rem;
+        overflow-wrap: anywhere;
+      }
+
+      .heatmap-scroll-wrap {
+        position: relative;
+      }
+      .heatmap-scroll-wrap::after {
+        content: '';
+        position: absolute;
+        top: 0;
+        right: 0;
+        bottom: 0;
+        width: 28px;
+        pointer-events: none;
+        background: linear-gradient(90deg, rgba(0, 0, 0, 0), rgba(5, 7, 10, 0.92));
+      }
+      .heatmap-scroll {
+        overscroll-behavior-x: contain;
+        padding-right: 1.5rem;
+      }
+    }
+
+    /* Mobile Bottom Sheets (<= 640px) */
+    @media (max-width: 640px) {
       .mobile-sheet-handle {
         display: block;
         width: 40px;
@@ -493,41 +511,6 @@
         border-radius: 20px 20px 0 0 !important;
         border-bottom: none;
       }
-      #info-modal .overflow-y-auto,
-      #project-modal .overflow-y-auto,
-      #resume-printable {
-        -webkit-overflow-scrolling: touch;
-        overscroll-behavior: contain;
-      }
-
-      #resume-drawer-panel {
-        width: 100% !important;
-        max-width: 100% !important;
-        border-left: none !important;
-      }
-      #resume-printable {
-        font-size: 0.875rem;
-        overflow-wrap: anywhere;
-      }
-
-      /* Horizontally scrollable ASCII Commit Heatmap with right-edge fade */
-      .heatmap-scroll-wrap {
-        position: relative;
-      }
-      .heatmap-scroll-wrap::after {
-        content: '';
-        position: absolute;
-        top: 0;
-        right: 0;
-        bottom: 0;
-        width: 28px;
-        pointer-events: none;
-        background: linear-gradient(90deg, rgba(0, 0, 0, 0), rgba(5, 7, 10, 0.92));
-      }
-      .heatmap-scroll {
-        overscroll-behavior-x: contain;
-        padding-right: 1.5rem;
-      }
     }
 
     @media (max-width: 380px) {
@@ -540,7 +523,7 @@
       }
     }
 
-    /* Compact Mobile Landscape framing */
+    /* Compact Mobile Landscape Framing */
     @media (max-width: 900px) and (max-height: 520px) and (orientation: landscape) {
       .hero-section {
         min-height: auto;
@@ -623,16 +606,28 @@
   </style>
 </head>
 <body>
-  <!-- VERY FIRST ELEMENT IN <body>: Fixed Full-Viewport 2D ASCII Nyan Cat & Celestial Sky -->
+  <!-- VERY FIRST ELEMENT IN <body>: Fixed Full-Viewport 2D ASCII Sky Canvas -->
   <canvas id="sky-canvas" aria-hidden="true"></canvas>
 
-  <!-- ALL PORTFOLIO UI INSIDE #app-shell (position: relative; z-index: 2) -->
-  <div id="app-shell">
-    <!-- 2px Rainbow Scroll-Progress Bar Fixed at Top -->
-    <div id="scroll-progress-bar" aria-hidden="true"></div>
+  <!-- 2px Rainbow Scroll-Progress Bar -->
+  <div id="scroll-progress-bar" aria-hidden="true"></div>
 
-    <!-- Floating Status Pills (Overdrive / Warp Drive) -->
+  <!-- Foreground Portfolio Shell (z-index: 2, background: transparent) -->
+  <div id="app-shell">
+
+    <!-- Floating Status Pills (Autoplay Unlock / Overdrive / Warp Drive) -->
     <div id="hud-badges" class="fixed bottom-4 right-4 z-20 flex flex-col items-end gap-2 pointer-events-none safe-bottom">
+      <div id="audio-unlock-pill" class="hidden pointer-events-auto flex items-center gap-2 pl-3 pr-1.5 py-1 rounded-md bg-[#0a0c10]/95 border border-white/20 font-mono-code text-[11px] text-[#f2f2ef] shadow-lg backdrop-blur-md">
+        <span>♪ Tap anywhere to start music</span>
+        <button
+          id="btn-dismiss-unlock"
+          type="button"
+          data-audio-mute="true"
+          class="w-6 h-6 rounded flex items-center justify-center text-[#a1a8b3] hover:text-white hover:bg-white/10 transition text-sm leading-none"
+          title="Mute music"
+          aria-label="Mute music"
+        >×</button>
+      </div>
       <div id="overdrive-badge" class="status-pill opacity-0 px-3 py-1.5 rounded-md bg-[#0a0c10]/95 border border-white/25 font-mono-code text-[11px] font-semibold text-[#f2f2ef] shadow-lg">
         🕶️ NEON OVERDRIVE
       </div>
@@ -672,17 +667,18 @@
             <button
               id="audio-mute-btn"
               type="button"
+              data-audio-mute="true"
               class="touch-target flex items-center justify-center gap-2 px-2.5 sm:px-3 rounded-md hover:bg-white/10 font-mono-code text-xs font-medium text-[#f2f2ef] transition"
               title="Play / Instant Mute Soundtrack (Key: M)"
               aria-label="Play or Mute Soundtrack"
-              aria-pressed="false"
+              aria-pressed="true"
             >
               <span id="eq-bars" class="flex items-end gap-0.5 h-3.5 w-3">
                 <span class="eq-bar"></span>
                 <span class="eq-bar"></span>
                 <span class="eq-bar"></span>
               </span>
-              <span id="audio-status-text" class="hidden sm:inline">Muted</span>
+              <span id="audio-status-text" class="hidden sm:inline">Chill</span>
             </button>
 
             <button
@@ -696,7 +692,7 @@
               ▾
             </button>
 
-            <!-- Mobile Bottom-Sheet Backdrop (<= 768px) -->
+            <!-- Mobile Bottom-Sheet Backdrop (<= 640px) -->
             <div id="audio-backdrop" class="hidden"></div>
 
             <!-- Audio Settings Popover / Mobile Bottom Sheet -->
@@ -724,14 +720,14 @@
               <div>
                 <div class="flex items-center justify-between text-[11px] font-mono-code text-[#f2f2ef] mb-1.5">
                   <span>Master Volume</span>
-                  <span id="vol-pct">45%</span>
+                  <span id="vol-pct">42%</span>
                 </div>
                 <input
                   id="vol-slider"
                   type="range"
                   min="0"
                   max="100"
-                  value="45"
+                  value="42"
                   aria-label="Master Volume"
                   class="w-full h-6 accent-white cursor-pointer"
                 />
@@ -740,9 +736,10 @@
               <button
                 id="btn-popover-mute"
                 type="button"
+                data-audio-mute="true"
                 class="w-full min-h-[42px] btn-primary font-mono-code text-xs font-semibold flex items-center justify-center gap-2"
               >
-                Play Audio
+                Mute Audio
               </button>
             </div>
           </div>
@@ -806,9 +803,10 @@
           <button
             id="btn-mobile-audio-toggle"
             type="button"
+            data-audio-mute="true"
             class="min-h-[44px] btn-outline px-3 font-mono-code text-xs font-medium flex items-center justify-center gap-1.5"
           >
-            Play Audio
+            Mute Audio
           </button>
           <button
             id="btn-mobile-audio-mode"
@@ -924,11 +922,11 @@
           </div>
           <dl class="space-y-3 font-mono-code text-xs">
             <div class="flex flex-col sm:flex-row sm:justify-between gap-1 pb-2.5 border-b border-white/10">
-              <dt class="text-[#a1a8b3]">ROLE</dt>
-              <dd class="text-[#f2f2ef] sm:text-right">B.E. ECE Freshman &amp; Builder</dd>
+              <dt class="text-[#a1a8b3]">DEGREE</dt>
+              <dd class="text-[#f2f2ef] sm:text-right">B.E. ECE (Freshman)</dd>
             </div>
             <div class="flex flex-col sm:flex-row sm:justify-between gap-1 pb-2.5 border-b border-white/10">
-              <dt class="text-[#a1a8b3]">INSTITUTION</dt>
+              <dt class="text-[#a1a8b3]">CAMPUS</dt>
               <dd class="text-[#f2f2ef] sm:text-right">BITS Pilani, Dubai Campus</dd>
             </div>
             <div class="flex flex-col sm:flex-row sm:justify-between gap-1 pb-2.5 border-b border-white/10">
@@ -936,8 +934,8 @@
               <dd class="text-[#f2f2ef] sm:text-right">Real-Time · Decentralized · AI · ECE</dd>
             </div>
             <div class="flex flex-col sm:flex-row sm:justify-between gap-1 pb-2.5 border-b border-white/10">
-              <dt class="text-[#a1a8b3]">LOCATION</dt>
-              <dd class="text-[#f2f2ef] sm:text-right">Dubai, UAE</dd>
+              <dt class="text-[#a1a8b3]">CORE STACK</dt>
+              <dd class="text-[#f2f2ef] sm:text-right">TypeScript · Next.js · Python · C++</dd>
             </div>
             <div class="flex flex-col sm:flex-row sm:justify-between gap-1">
               <dt class="text-[#a1a8b3]">STATUS</dt>
@@ -969,10 +967,10 @@
         <!-- 3 Flagship Projects Grid -->
         <div id="projects-grid" class="projects-responsive-grid"></div>
 
-        <!-- Additional Non-Fork Public GitHub Repositories (Auto-Hydrated) -->
+        <!-- More Public GitHub Repositories (Auto-Hydrated) -->
         <div id="extra-repos-wrap" class="hidden glass-card p-5 sm:p-6 space-y-3.5">
           <div class="flex items-center justify-between gap-2">
-            <div class="font-mono-code text-xs text-[#a1a8b3] uppercase tracking-wider">Additional Public Repositories</div>
+            <div class="font-mono-code text-xs text-[#a1a8b3] uppercase tracking-wider">More Public Repositories</div>
             <span class="font-mono-code text-[11px] text-[#6b7280]">Click any card to inspect</span>
           </div>
           <div id="extra-repos-list" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3"></div>
@@ -1163,8 +1161,12 @@
               <span class="shrink-0">⚡</span>
               <span><strong class="text-[#f2f2ef]">Hold Open Sky:</strong> Engages <strong class="text-[#f2f2ef]">Warp Drive</strong> star streaks (cancels immediately if you scroll).</span>
             </li>
+            <li class="flex items-start gap-2.5">
+              <span class="shrink-0">⌨️</span>
+              <span><strong class="text-[#f2f2ef]">Shortcuts:</strong> <code class="font-mono-code text-[#f2f2ef]">M</code> Mute/Play · <code class="font-mono-code text-[#f2f2ef]">D</code> Density · <code class="font-mono-code text-[#f2f2ef]">Esc</code> Close modals.</span>
+            </li>
             <li class="flex items-center justify-between gap-2 pt-2 border-t border-white/10">
-              <span><strong class="text-[#f2f2ef]">ASCII Density</strong> <span class="font-mono-code text-[10px]">(Key: D)</span></span>
+              <span><strong class="text-[#f2f2ef]">ASCII Density</strong></span>
               <button
                 id="btn-detail-toggle"
                 type="button"
@@ -1391,27 +1393,27 @@
         const ctx = canvas.getContext('2d', { alpha: false });
         if (!ctx) return;
 
-        // Exact 2D Nyan Cat + Pop-Tart + 6-Band Rainbow + Celestial Palette (No Christmas colors)
+        // Exact 2D Nyan Cat + Pop-Tart + 6-Band Rainbow + Celestial Palette
         const PALETTE = [
           '#020305', // 0: Obsidian Black Sky
           '#343D52', // 1: Crisp Outer Rim (visible on black sky, occludes rainbow)
-          '#0d1015', // 2: Deep Obsidian Internal Outline (eyes, nose, 'w' mouth, chin, paw dividers)
-          '#9fa6b2', // 3: Main Cool Grey Fur
-          '#bdc4d0', // 4: Soft Fur Highlight
-          '#58606d', // 5: Lower Fur Shadow
-          '#d98da1', // 6: Dusky-Pink Inner Ear
-          '#ff8aa8', // 7: Rosy Pink Cheek
-          '#c8f8ff', // 8: Cyan-White Eye Glint
-          '#f4c58e', // 9: Pop-Tart Toasted Golden-Tan Crust
+          '#15171c', // 2: Deep Obsidian Internal Outline (eyes, nose, 'w' mouth, chin, paw dividers)
+          '#8c929c', // 3: Main Cool Grey Fur
+          '#b4bac4', // 4: Soft Fur Highlight
+          '#616773', // 5: Lower Fur Shadow
+          '#d68aa3', // 6: Dusky-Pink Inner Ear
+          '#ff8da1', // 7: Rosy Pink Cheek
+          '#d8ffff', // 8: Cyan-White Eye Glint
+          '#f4c28c', // 9: Pop-Tart Toasted Golden-Tan Crust
           '#d89b5e', // 10: Pop-Tart Shaded Lower Crust
           '#ff99cc', // 11: Pop-Tart Pastel Pink Frosting
-          '#ff2e88', // 12: Pop-Tart Magenta Sprinkle
+          '#ff3388', // 12: Pop-Tart Magenta Sprinkle
           '#382032', // 13: Cast Shadow on Frosting under Paws
           '#FF1E1E', // 14: Rainbow Red
           '#FF8800', // 15: Rainbow Orange
           '#FFEE00', // 16: Rainbow Yellow
-          '#33DD33', // 17: Rainbow Green
-          '#2299FF', // 18: Rainbow Blue
+          '#22DD22', // 17: Rainbow Green
+          '#0099FF', // 18: Rainbow Blue
           '#7733FF', // 19: Rainbow Purple
           '#FFFFFF', // 20: Bright Star / Comet Core
           '#7DF9FF', // 21: Cyan Comet / Meteor / Warp / Overdrive Glint
@@ -1852,8 +1854,8 @@
             centerCol = Math.round(cols * 0.74 + state.smoothScroll * 4) + paraC;
             centerRow = Math.round(rows * 0.50 - state.smoothScroll * 2) + bobR - bounceR + paraR;
           } else {
-            centerCol = Math.round(cols * 0.72 + state.smoothScroll * 6) + paraC;
-            centerRow = Math.round(rows * 0.46 - state.smoothScroll * 4) + bobR - bounceR + paraR;
+            centerCol = Math.round(cols * 0.68 + state.smoothScroll * 6) + paraC;
+            centerRow = Math.round(rows * 0.50 - state.smoothScroll * 4) + bobR - bounceR + paraR;
           }
 
           const originCol = centerCol - CAT_W;
@@ -2004,7 +2006,6 @@
           ctx.fillRect(0, 0, state.width, state.height);
 
           if (mobileNow || landscapeMobileNow) {
-            // Mobile-only horizontal run coalescing + zero shadowBlur for 60 FPS & battery savings
             ctx.shadowBlur = 0;
             for (let r = 0; r < rows; r++) {
               const rowOff = r * cols;
@@ -2193,10 +2194,13 @@
         window.SkyEngine = {
           triggerComet,
           triggerMeteorShower,
-          triggerWarpBurst() {
+          triggerWarp() {
             state.warpBurst = 2.6;
           },
           toggleOverdrive,
+          getOverdrive() {
+            return state.overdrive;
+          },
           setDensity(mode) {
             if (mode === 'auto' || mode === 'ultra' || mode === 'retro') {
               state.density = mode;
@@ -2235,7 +2239,7 @@
   </script>
 
   <!-- =========================================================================
-       SCRIPT 2: PORTFOLIO UI, INSTANT-MUTE AUDIO, GITHUB SYNC & MODALS
+       SCRIPT 2: PORTFOLIO UI, UNMUTED-BY-DEFAULT AUDIO, GITHUB SYNC & MODALS
        ========================================================================= -->
   <script>
     (function initPortfolioUI() {
@@ -2260,7 +2264,7 @@
               liveUrl: '',
               showLiveCta: false,
               ascii: '  (o)--(o)\n   \\ /\\ /\n  (o)--(o)',
-              summary: 'Decentralized & real-time software platform built for fast, unified developer workflows and low-latency state sync.',
+              summary: 'Real-time collaborative & AI-driven software workspace and developer platform built for fast, unified workflows.',
               bullets: [
                 'Unifies real-time collaborative state and AI-assisted developer utilities in one fast workspace.',
                 'Built for low-latency responsiveness and modular tool extensibility.'
@@ -2285,7 +2289,7 @@
               liveUrl: '',
               showLiveCta: false,
               ascii: '  [>_PR ]\n  /diff\\\n  | OK! |',
-              summary: 'Next.js & TypeScript automated line-grounded AI code review tool delivering actionable feedback on pull requests.',
+              summary: 'Next.js & TypeScript automated line-grounded AI code reviewer delivering actionable feedback on pull requests.',
               bullets: [
                 'Flags bugs, edge cases, and architectural risks directly anchored to exact diff lines.',
                 'Outputs concise, structured feedback built to speed up everyday PR reviews.'
@@ -2403,17 +2407,24 @@
 
         /* ---------------------------------------------------------------------
            3. BULLETPROOF INSTANT-MUTE POLYPHONIC WEB AUDIO ENGINE
+              Starts UNMUTED by default (Chill Space Synth, 42% volume) with
+              seamless browser autoplay-policy unlock on first user gesture.
            --------------------------------------------------------------------- */
+        const UNLOCK_EVENTS = ['pointerdown', 'keydown', 'touchstart'];
+
         const audioState = {
           ctx: null,
+          compressor: null,
           masterGain: null,
           delayNode: null,
           delayFeedbackGain: null,
           activeNodes: new Set(),
           isPlaying: false,
-          isMuted: true,
+          isMuted: false,
+          awaitingGesture: false,
+          unlockListenersBound: false,
           mode: 'chill', // 'chill' | 'arcade'
-          volume: 0.45,
+          volume: 0.42,
           step: 0,
           seqTimer: null
         };
@@ -2425,9 +2436,16 @@
               const AudioCtx = window.AudioContext || window.webkitAudioContext;
               if (!AudioCtx) return false;
               const ctx = new AudioCtx();
+              const compressor = ctx.createDynamicsCompressor();
               const masterGain = ctx.createGain();
               const delayNode = ctx.createDelay(0.6);
               const delayFeedbackGain = ctx.createGain();
+
+              compressor.threshold.value = -18;
+              compressor.knee.value = 18;
+              compressor.ratio.value = 4;
+              compressor.attack.value = 0.005;
+              compressor.release.value = 0.15;
 
               masterGain.gain.value = 0;
               delayNode.delayTime.value = 0.27;
@@ -2435,10 +2453,12 @@
 
               delayNode.connect(delayFeedbackGain);
               delayFeedbackGain.connect(delayNode);
-              delayNode.connect(masterGain);
+              delayNode.connect(compressor);
+              compressor.connect(masterGain);
               masterGain.connect(ctx.destination);
 
               audioState.ctx = ctx;
+              audioState.compressor = compressor;
               audioState.masterGain = masterGain;
               audioState.delayNode = delayNode;
               audioState.delayFeedbackGain = delayFeedbackGain;
@@ -2446,6 +2466,120 @@
             } catch (e) {
               return false;
             }
+          },
+
+          setUnlockPillVisible(visible) {
+            const pill = document.getElementById('audio-unlock-pill');
+            if (!pill) return;
+            pill.classList.toggle('hidden', !visible);
+          },
+
+          removeUnlockListeners() {
+            if (!audioState.unlockListenersBound) return;
+            UNLOCK_EVENTS.forEach((evt) => {
+              document.removeEventListener(evt, this._handleFirstGesture, true);
+            });
+            audioState.unlockListenersBound = false;
+          },
+
+          bindUnlockListeners() {
+            if (audioState.unlockListenersBound) return;
+            this._handleFirstGesture = this._handleFirstGesture || ((e) => {
+              if (e && e.target && e.target.closest && e.target.closest('#audio-mute-btn, [data-audio-mute]')) {
+                this.mute();
+                return;
+              }
+              if (audioState.isMuted) {
+                this.removeUnlockListeners();
+                this.setUnlockPillVisible(false);
+                return;
+              }
+              this.removeUnlockListeners();
+              audioState.awaitingGesture = false;
+              this.setUnlockPillVisible(false);
+              this.unmute();
+            });
+            UNLOCK_EVENTS.forEach((evt) => {
+              document.addEventListener(evt, this._handleFirstGesture, true);
+            });
+            audioState.unlockListenersBound = true;
+          },
+
+          initAutoplay() {
+            if (audioState.isMuted) {
+              this.updateUI();
+              return;
+            }
+            if (!this.ensureContext()) {
+              this.updateUI();
+              return;
+            }
+
+            const startIfRunning = () => {
+              if (audioState.isMuted) return;
+              if (audioState.ctx && audioState.ctx.state === 'running') {
+                audioState.awaitingGesture = false;
+                this.removeUnlockListeners();
+                this.setUnlockPillVisible(false);
+                this._activateGainsAndLoop();
+              } else {
+                audioState.awaitingGesture = true;
+                this.setUnlockPillVisible(true);
+                this.bindUnlockListeners();
+                this.updateUI();
+              }
+            };
+
+            try {
+              if (audioState.ctx.state === 'running') {
+                startIfRunning();
+              } else {
+                const p = audioState.ctx.resume();
+                if (p && typeof p.then === 'function') {
+                  p.then(startIfRunning).catch(() => {
+                    if (!audioState.isMuted) {
+                      audioState.awaitingGesture = true;
+                      this.setUnlockPillVisible(true);
+                      this.bindUnlockListeners();
+                      this.updateUI();
+                    }
+                  });
+                } else {
+                  startIfRunning();
+                }
+                setTimeout(() => {
+                  if (!audioState.isMuted && !audioState.isPlaying && audioState.ctx && audioState.ctx.state !== 'running') {
+                    audioState.awaitingGesture = true;
+                    this.setUnlockPillVisible(true);
+                    this.bindUnlockListeners();
+                    this.updateUI();
+                  }
+                }, 150);
+              }
+            } catch (e) {
+              audioState.awaitingGesture = true;
+              this.setUnlockPillVisible(true);
+              this.bindUnlockListeners();
+              this.updateUI();
+            }
+          },
+
+          _activateGainsAndLoop() {
+            if (audioState.isMuted || !audioState.ctx) return;
+            audioState.isPlaying = true;
+            try {
+              const now = audioState.ctx.currentTime;
+              if (audioState.masterGain) {
+                audioState.masterGain.gain.cancelScheduledValues(now);
+                audioState.masterGain.gain.setValueAtTime(audioState.volume * 0.26, now);
+              }
+              if (audioState.delayFeedbackGain) {
+                audioState.delayFeedbackGain.gain.cancelScheduledValues(now);
+                audioState.delayFeedbackGain.gain.setValueAtTime(audioState.mode === 'chill' ? 0.25 : 0.08, now);
+              }
+            } catch (e) {}
+            this.startLoop();
+            this.updateUI();
           },
 
           updateUI() {
@@ -2459,56 +2593,57 @@
             const mobModeBtn = document.getElementById('btn-mobile-audio-mode');
 
             if (eq) eq.classList.toggle('eq-playing', playing);
-            if (status) status.textContent = playing ? (audioState.mode === 'chill' ? 'Chill' : '8-Bit') : 'Muted';
-            if (muteBtn) muteBtn.setAttribute('aria-pressed', playing ? 'true' : 'false');
+            if (status) {
+              status.textContent = audioState.isMuted
+                ? 'Muted'
+                : (audioState.mode === 'chill' ? 'Chill' : '8-Bit');
+            }
+            if (muteBtn) muteBtn.setAttribute('aria-pressed', !audioState.isMuted ? 'true' : 'false');
             if (modeBtn) modeBtn.textContent = audioState.mode === 'chill' ? 'Chill Space Synth' : '8-Bit Arcade';
-            if (popMuteBtn) popMuteBtn.textContent = playing ? 'Mute Audio' : 'Play Audio';
-            if (mobAudioBtn) mobAudioBtn.textContent = playing ? 'Mute Audio' : 'Play Audio';
+            if (popMuteBtn) popMuteBtn.textContent = !audioState.isMuted ? 'Mute Audio' : 'Play Audio';
+            if (mobAudioBtn) mobAudioBtn.textContent = !audioState.isMuted ? 'Mute Audio' : 'Play Audio';
             if (mobModeBtn) mobModeBtn.textContent = audioState.mode === 'chill' ? 'Chill Synth' : '8-Bit Arcade';
           },
 
           mute() {
-            // 1. Synchronously lock state
             audioState.isPlaying = false;
             audioState.isMuted = true;
+            audioState.awaitingGesture = false;
+            this.removeUnlockListeners();
+            this.setUnlockPillVisible(false);
 
-            // 2. Clear sequencer immediately
             if (audioState.seqTimer !== null) {
               clearTimeout(audioState.seqTimer);
               clearInterval(audioState.seqTimer);
               audioState.seqTimer = null;
             }
 
-            // 3. Zero masterGain and delayFeedbackGain immediately to kill echo tails
             try {
               if (audioState.ctx) {
                 const now = audioState.ctx.currentTime;
                 if (audioState.masterGain) {
                   audioState.masterGain.gain.cancelScheduledValues(now);
-                  audioState.masterGain.gain.value = 0;
+                  audioState.masterGain.gain.setValueAtTime(0, now);
                 }
                 if (audioState.delayFeedbackGain) {
                   audioState.delayFeedbackGain.gain.cancelScheduledValues(now);
-                  audioState.delayFeedbackGain.gain.value = 0;
+                  audioState.delayFeedbackGain.gain.setValueAtTime(0, now);
                 }
               }
             } catch (e) {}
 
-            // 4. Stop and disconnect EVERY tracked Oscillator / BufferSource node
             audioState.activeNodes.forEach((node) => {
               try { node.stop(); } catch (e) {}
               try { node.disconnect(); } catch (e) {}
             });
             audioState.activeNodes.clear();
 
-            // 5. Suspend AudioContext hardware immediately
             try {
               if (audioState.ctx && audioState.ctx.state === 'running') {
                 audioState.ctx.suspend();
               }
             } catch (e) {}
 
-            // 6. Refresh all UI indicators
             this.updateUI();
           },
 
@@ -2518,12 +2653,13 @@
               return;
             }
 
-            audioState.isPlaying = true;
             audioState.isMuted = false;
+            audioState.awaitingGesture = false;
+            this.removeUnlockListeners();
+            this.setUnlockPillVisible(false);
 
             try {
               const ctx = audioState.ctx;
-              // Synchronous iOS Safari / Android Chrome first-tap audio hardware unlock
               if (ctx.state === 'suspended') {
                 const unlockPromise = ctx.resume();
                 if (unlockPromise && unlockPromise.catch) unlockPromise.catch(() => {});
@@ -2535,24 +2671,13 @@
                 silentSrc.connect(ctx.destination);
                 silentSrc.start(0);
               } catch (e) {}
-
-              const now = ctx.currentTime;
-              if (audioState.masterGain) {
-                audioState.masterGain.gain.cancelScheduledValues(now);
-                audioState.masterGain.gain.setValueAtTime(audioState.volume * 0.26, now);
-              }
-              if (audioState.delayFeedbackGain) {
-                audioState.delayFeedbackGain.gain.cancelScheduledValues(now);
-                audioState.delayFeedbackGain.gain.setValueAtTime(audioState.mode === 'chill' ? 0.25 : 0.08, now);
-              }
             } catch (e) {}
 
-            this.startLoop();
-            this.updateUI();
+            this._activateGainsAndLoop();
           },
 
           toggle() {
-            if (audioState.isPlaying && !audioState.isMuted) {
+            if (!audioState.isMuted) {
               this.mute();
             } else {
               this.unmute();
@@ -2586,7 +2711,7 @@
           },
 
           playTone(freq, dur, type, vol, delaySec, sendToDelay) {
-            if (!audioState.isPlaying || audioState.isMuted || !audioState.ctx || !audioState.masterGain) return;
+            if (!audioState.isPlaying || audioState.isMuted || !audioState.ctx || !audioState.compressor) return;
             try {
               const ctx = audioState.ctx;
               const t0 = ctx.currentTime + (delaySec || 0);
@@ -2606,7 +2731,7 @@
 
               osc.connect(filter);
               filter.connect(gain);
-              gain.connect(audioState.masterGain);
+              gain.connect(audioState.compressor);
               if (sendToDelay && audioState.delayNode) {
                 gain.connect(audioState.delayNode);
               }
@@ -3210,7 +3335,7 @@
           renderHeatmap();
           hydrateGitHub();
           setupScrollSpy();
-          SoundEngine.updateUI();
+          SoundEngine.initAutoplay();
 
           // Connect SkyEngine SFX & Toast Hooks
           if (window.SkyEngine) {
@@ -3227,6 +3352,7 @@
           const audioPopover = document.getElementById('audio-popover');
           const audioBackdrop = document.getElementById('audio-backdrop');
           const btnCloseAudio = document.getElementById('btn-close-audio');
+          const btnDismissUnlock = document.getElementById('btn-dismiss-unlock');
           const btnAudioMode = document.getElementById('btn-audio-mode');
           const btnPopoverMute = document.getElementById('btn-popover-mute');
           const volSlider = document.getElementById('vol-slider');
@@ -3242,6 +3368,7 @@
 
           if (audioMuteBtn) audioMuteBtn.addEventListener('click', () => SoundEngine.toggle());
           if (btnPopoverMute) btnPopoverMute.addEventListener('click', () => SoundEngine.toggle());
+          if (btnDismissUnlock) btnDismissUnlock.addEventListener('click', () => SoundEngine.mute());
           if (audioSettingsBtn) audioSettingsBtn.addEventListener('click', (e) => {
             e.stopPropagation();
             setAudioPopover(audioPopover && audioPopover.classList.contains('hidden'));
@@ -3337,7 +3464,7 @@
           });
           if (btnTriggerWarp) btnTriggerWarp.addEventListener('click', () => {
             setInfoModal(false);
-            if (window.SkyEngine) window.SkyEngine.triggerWarpBurst();
+            if (window.SkyEngine) window.SkyEngine.triggerWarp();
           });
 
           const tickCountdowns = () => {
@@ -3450,4 +3577,4 @@
     })();
   </script>
 </body>
-</html>
+  </html>
