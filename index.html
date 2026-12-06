@@ -6,7 +6,7 @@
   <meta name="theme-color" content="#020305" />
   <title>Krishna Gudavalli — ECE &amp; AI Portfolio</title>
 
-  <!-- Editorial Typography: Bricolage Grotesque (Display), IBM Plex Sans (Body), IBM Plex Mono (Code & Metadata) -->
+  <!-- Editorial Typography: Bricolage Grotesque (Display), IBM Plex Sans (Body), IBM Plex Mono (Code & ASCII) -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;600;700;800&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
@@ -23,8 +23,8 @@
        ========================================================================= */
     :root {
       --bg-obsidian: #020305;
-      --glass-surface: rgba(9, 11, 16, 0.74);
-      --glass-border: rgba(255, 255, 255, 0.11);
+      --glass-surface: rgba(8, 10, 14, 0.76);
+      --glass-border: rgba(255, 255, 255, 0.10);
       --glass-border-hover: rgba(255, 255, 255, 0.24);
       --ink-primary: #f2f2ef;
       --ink-secondary: #a1a8b3;
@@ -130,7 +130,7 @@
       height: 2px;
       width: 0%;
       z-index: 40;
-      background: linear-gradient(90deg, #FF1E1E 0%, #FF8800 20%, #FFEE00 40%, #22DD33 60%, #2299FF 80%, #8833FF 100%);
+      background: linear-gradient(90deg, #FF1E1E 0%, #FF8800 20%, #FFEE00 40%, #33DD33 60%, #2299FF 80%, #7733FF 100%);
       pointer-events: none;
       transition: width 0.08s linear;
     }
@@ -196,18 +196,18 @@
       transform: scale(0.98);
     }
 
-    /* Prominent Glowing Live App CTA for File Beam */
+    /* Prominent Glowing Cyan/Emerald Live App CTA for File Beam */
     .btn-live-glow {
       background: #f2f2ef;
-      border: 1px solid rgba(110, 231, 183, 0.75);
+      border: 1px solid rgba(52, 211, 153, 0.75);
       color: #06080c;
       border-radius: 8px;
-      box-shadow: 0 0 18px rgba(52, 211, 153, 0.28);
+      box-shadow: 0 0 18px rgba(45, 212, 191, 0.30);
       transition: box-shadow 0.2s ease, background-color 0.16s ease, transform 0.14s ease;
     }
     .btn-live-glow:hover {
       background: #ffffff;
-      box-shadow: 0 0 24px rgba(52, 211, 153, 0.45);
+      box-shadow: 0 0 24px rgba(45, 212, 191, 0.48);
     }
     .btn-live-glow:active {
       transform: scale(0.98);
@@ -219,7 +219,7 @@
     }
 
     /* =========================================================================
-       3. RESPONSIVE NAVBAR BREAKPOINT (< 860px MOBILE, >= 860px DESKTOP)
+       3. RESPONSIVE NAVBAR BREAKPOINT (<= 860px MOBILE, > 860px DESKTOP)
        ========================================================================= */
     .desktop-nav {
       display: none;
@@ -231,7 +231,7 @@
       display: inline-flex;
     }
 
-    @media (min-width: 860px) {
+    @media (min-width: 861px) {
       .desktop-nav {
         display: flex;
       }
@@ -254,35 +254,16 @@
       padding-bottom: 1.5rem;
     }
 
-    /* Dedicated unobstructed 38svh-42svh top showcase window on mobile portrait (< 768px) */
     .hero-canvas-window {
       width: 100%;
-      height: 40svh;
-      min-height: 235px;
-      max-height: 360px;
+      height: 38svh;
+      min-height: 230px;
+      max-height: 350px;
       flex-shrink: 0;
       pointer-events: none;
     }
 
-    /* Mobile Landscape: compact side-by-side framing */
-    @media (max-height: 520px) and (orientation: landscape) {
-      .hero-section {
-        min-height: auto;
-        flex-direction: row;
-        align-items: center;
-        padding-top: 0.75rem;
-        padding-bottom: 1.25rem;
-      }
-      .hero-canvas-window {
-        display: none;
-      }
-      .hero-card {
-        max-width: 56%;
-      }
-    }
-
-    /* Tablet & Desktop (>= 768px): Hero card left, Nyan Cat framed cleanly on right */
-    @media (min-width: 768px) {
+    @media (min-width: 769px) {
       .hero-section {
         min-height: 84svh;
         flex-direction: row;
@@ -315,7 +296,7 @@
     }
 
     /* =========================================================================
-       5. AUDIO POPOVER (MOBILE BOTTOM SHEET < 640px -> DESKTOP ANCHORED)
+       5. AUDIO POPOVER (DESKTOP ANCHORED > 768px)
        ========================================================================= */
     #audio-backdrop {
       position: fixed;
@@ -324,33 +305,16 @@
       backdrop-filter: blur(4px);
       -webkit-backdrop-filter: blur(4px);
       z-index: 55;
+      display: none;
     }
 
     #audio-popover {
-      position: fixed;
-      left: 0;
+      position: absolute;
+      top: 3.35rem;
       right: 0;
-      bottom: 0;
-      width: 100%;
-      border-radius: 1.15rem 1.15rem 0 0;
-      padding-bottom: max(1.25rem, env(safe-area-inset-bottom, 0px));
+      width: 17rem;
+      border-radius: 12px;
       z-index: 60;
-    }
-
-    @media (min-width: 640px) {
-      #audio-backdrop {
-        display: none !important;
-      }
-      #audio-popover {
-        position: absolute;
-        top: 3.35rem;
-        right: 0;
-        left: auto;
-        bottom: auto;
-        width: 17rem;
-        border-radius: 12px;
-        padding-bottom: 1rem;
-      }
     }
 
     /* Equalizer Bars */
@@ -402,10 +366,13 @@
     .mobile-scroll-hint {
       display: none;
     }
+    .mobile-audio-head {
+      display: none;
+    }
 
     /* =========================================================================
-       5B. MOBILE-ONLY OPTIMIZATIONS (STRICTLY <= 768px & MOBILE LANDSCAPE)
-       Desktop / Laptop (> 768px) layout, visuals, and canvas remain 100% identical.
+       6. MOBILE-ONLY OPTIMIZATIONS (STRICTLY <= 768px & MOBILE LANDSCAPE)
+       Desktop / Laptop (> 768px) layout, visuals, and canvas remain untouched.
        ========================================================================= */
     @media (max-width: 768px) {
       body.mobile-scroll-lock {
@@ -424,13 +391,11 @@
         -webkit-backdrop-filter: blur(6px);
       }
 
-      /* Crisp tactile feedback & guaranteed 44px touch targets */
       button:active,
       a:active {
         transform: scale(0.97);
       }
 
-      /* Prevent header collisions on narrow 320px-390px screens */
       header .portfolio-container {
         gap: 0.375rem;
       }
@@ -438,7 +403,7 @@
         font-size: 0.85rem;
       }
 
-      /* Unobstructed top showcase window for sitting 28x28 Nyan Cat in portrait */
+      /* Unobstructed top 38svh showcase window for sitting 28x28 Nyan Cat */
       .hero-canvas-window {
         height: 38svh;
         min-height: 230px;
@@ -452,16 +417,16 @@
         display: inline-flex;
         align-items: center;
         gap: 0.35rem;
-        padding: 0.2rem 0.6rem;
+        padding: 0.2rem 0.65rem;
         border-radius: 9999px;
-        background: rgba(8, 10, 14, 0.72);
+        background: rgba(8, 10, 14, 0.74);
         border: 1px solid rgba(255, 255, 255, 0.12);
         font-size: 10px;
         color: #a1a8b3;
         transition: opacity 0.25s ease;
       }
 
-      /* Balanced 2-column thumb-friendly CTA grids on mobile */
+      /* Thumb-friendly 2-column CTA grids on mobile */
       .hero-cta-group,
       .contact-cta-group {
         display: grid !important;
@@ -488,6 +453,9 @@
         margin: 0.6rem auto 0.25rem;
         flex-shrink: 0;
       }
+      .mobile-audio-head {
+        display: flex;
+      }
 
       #audio-backdrop {
         display: block;
@@ -511,9 +479,6 @@
         padding-top: 0.25rem;
         padding-bottom: max(1.25rem, env(safe-area-inset-bottom, 0px)) !important;
       }
-      #audio-popover .mobile-audio-head {
-        display: flex !important;
-      }
 
       #info-modal,
       #project-modal {
@@ -535,7 +500,6 @@
         overscroll-behavior: contain;
       }
 
-      /* Clean full-viewport mobile Resume Drawer with zero horizontal clipping */
       #resume-drawer-panel {
         width: 100% !important;
         max-width: 100% !important;
@@ -546,7 +510,7 @@
         overflow-wrap: anywhere;
       }
 
-      /* Horizontally scrollable ASCII Commit Heatmap with subtle right-edge fade */
+      /* Horizontally scrollable ASCII Commit Heatmap with right-edge fade */
       .heatmap-scroll-wrap {
         position: relative;
       }
@@ -576,8 +540,8 @@
       }
     }
 
-    /* Compact Mobile Landscape framing (strictly mobile landscape viewports) */
-    @media (max-width: 900px) and (max-height: 500px) {
+    /* Compact Mobile Landscape framing */
+    @media (max-width: 900px) and (max-height: 520px) and (orientation: landscape) {
       .hero-section {
         min-height: auto;
         flex-direction: row;
@@ -595,7 +559,7 @@
     }
 
     /* =========================================================================
-       6. CLEAN 1-PAGE BLACK-ON-WHITE ATS PRINT STYLESHEET FOR RESUME DRAWER
+       7. CLEAN 1-PAGE BLACK-ON-WHITE ATS PRINT STYLESHEET FOR RESUME DRAWER
        ========================================================================= */
     @media print {
       @page {
@@ -664,7 +628,7 @@
 
   <!-- ALL PORTFOLIO UI INSIDE #app-shell (position: relative; z-index: 2) -->
   <div id="app-shell">
-    <!-- 2px Rainbow Scroll-Progress Bar Fixed at Top (z-index: 40) -->
+    <!-- 2px Rainbow Scroll-Progress Bar Fixed at Top -->
     <div id="scroll-progress-bar" aria-hidden="true"></div>
 
     <!-- Floating Status Pills (Overdrive / Warp Drive) -->
@@ -683,7 +647,7 @@
     </div>
 
     <!-- =======================================================================
-         STICKY MATTE OBSIDIAN NAVIGATION BAR (z-index: 30)
+         STICKY MATTE OBSIDIAN NAVIGATION BAR
          ======================================================================= -->
     <header class="glass-nav safe-top">
       <div class="portfolio-container safe-x sm:px-6 h-16 flex items-center justify-between gap-2">
@@ -693,7 +657,7 @@
           <span id="brand-typewriter"></span><span class="text-[#f2f2ef] cursor-blink leading-none">▌</span>
         </a>
 
-        <!-- Desktop Scroll-Spy Links (>= 860px) -->
+        <!-- Desktop Scroll-Spy Links (> 860px) -->
         <nav class="desktop-nav items-center gap-1 text-xs font-medium text-[#a1a8b3]" aria-label="Primary Navigation">
           <a href="#about" data-nav-section="about" class="nav-spy-link nav-sfx px-2.5 py-2 rounded-md hover:bg-white/10 hover:text-[#f2f2ef] transition">About</a>
           <a href="#projects" data-nav-section="projects" class="nav-spy-link nav-sfx px-2.5 py-2 rounded-md hover:bg-white/10 hover:text-[#f2f2ef] transition">Projects</a>
@@ -732,7 +696,7 @@
               ▾
             </button>
 
-            <!-- Mobile Bottom-Sheet Backdrop (< 640px) -->
+            <!-- Mobile Bottom-Sheet Backdrop (<= 768px) -->
             <div id="audio-backdrop" class="hidden"></div>
 
             <!-- Audio Settings Popover / Mobile Bottom Sheet -->
@@ -741,7 +705,7 @@
               class="modal-panel hidden p-4 bg-[#0a0c10]/96 border border-white/15 shadow-2xl backdrop-blur-md space-y-3.5"
             >
               <div class="mobile-sheet-handle" aria-hidden="true"></div>
-              <div class="mobile-audio-head flex items-center justify-between sm:hidden pb-2 border-b border-white/10">
+              <div class="mobile-audio-head items-center justify-between pb-2 border-b border-white/10">
                 <span class="font-mono-code text-xs font-semibold text-[#f2f2ef] uppercase">Audio Settings</span>
                 <button id="btn-close-audio" type="button" class="touch-target rounded-md flex items-center justify-center text-[#a1a8b3] hover:text-white text-lg" aria-label="Close Audio Settings">×</button>
               </div>
@@ -785,7 +749,7 @@
 
           <!-- Tap-to-Open Info Card Button -->
           <button
-            id="btn-info-card"
+            id="info-btn"
             type="button"
             class="touch-target rounded-lg flex items-center justify-center bg-[#0c0e13]/90 border border-white/14 hover:border-white/30 text-[#f2f2ef] text-sm font-semibold transition"
             title="Sky &amp; Interactive Guide"
@@ -796,7 +760,7 @@
 
           <!-- Desktop Resume Button -->
           <button
-            id="btn-nav-resume"
+            id="resume-btn"
             type="button"
             class="desktop-resume-btn touch-target btn-outline items-center justify-center gap-1.5 px-3.5 font-mono-code text-xs font-medium"
           >
@@ -804,7 +768,7 @@
             <span>Resume</span>
           </button>
 
-          <!-- Mobile Hamburger Button (< 860px) -->
+          <!-- Mobile Hamburger Button (<= 860px) -->
           <button
             id="btn-mobile-menu"
             type="button"
@@ -818,7 +782,7 @@
       </div>
     </header>
 
-    <!-- Mobile Slide-Down Navigation Drawer (z-index: 50) -->
+    <!-- Mobile Slide-Down Navigation Drawer -->
     <div id="mobile-nav-drawer" class="fixed inset-0 z-50 hidden">
       <div id="mobile-nav-backdrop" class="absolute inset-0 bg-black/75 backdrop-blur-sm"></div>
       <nav
@@ -854,11 +818,19 @@
             Chill Synth
           </button>
         </div>
-        <div class="pt-2 border-t border-white/10">
+        <div class="pt-2 border-t border-white/10 grid grid-cols-2 gap-2">
+          <button
+            id="btn-mobile-info"
+            type="button"
+            class="min-h-[46px] btn-outline px-3 font-mono-code text-xs font-medium flex items-center justify-center gap-1.5"
+          >
+            <span>ⓘ</span>
+            <span>Sky Guide</span>
+          </button>
           <button
             id="btn-mobile-resume"
             type="button"
-            class="w-full min-h-[46px] btn-primary text-sm font-semibold flex items-center justify-center gap-2"
+            class="min-h-[46px] btn-primary text-xs sm:text-sm font-semibold flex items-center justify-center gap-1.5"
           >
             <span aria-hidden="true">📄</span>
             <span>Resume</span>
@@ -874,7 +846,7 @@
 
       <!-- 1. HERO SECTION -->
       <section id="hero" class="hero-section">
-        <!-- Unobstructed Top Showcase Area on Mobile Portrait -->
+        <!-- Unobstructed Top Showcase Window on Mobile Portrait (<= 768px) -->
         <div class="hero-canvas-window" aria-hidden="true">
           <span id="mobile-scroll-hint" class="mobile-scroll-hint font-mono-code">tap cat · scroll ↓</span>
         </div>
@@ -941,7 +913,7 @@
             As an Electronics and Communication Engineering (ECE) Freshman at BITS Pilani, Dubai Campus, I pair low-level hardware intuition with modern full-stack and applied AI engineering.
           </p>
           <p class="text-sm leading-relaxed text-[#a1a8b3]">
-            Whether it's building low-latency real-time web tools, peer-to-peer utilities, or automated developer intelligence workflows, I care about clean architecture, fast interfaces, and shipping software people can use right away.
+            Whether it's building low-latency real-time web tools, decentralized peer-to-peer utilities, or automated developer intelligence workflows, I care about clean architecture, fast interfaces, and shipping software people can use right away.
           </p>
         </div>
 
@@ -952,24 +924,24 @@
           </div>
           <dl class="space-y-3 font-mono-code text-xs">
             <div class="flex flex-col sm:flex-row sm:justify-between gap-1 pb-2.5 border-b border-white/10">
-              <dt class="text-[#a1a8b3]">UNIVERSITY</dt>
+              <dt class="text-[#a1a8b3]">ROLE</dt>
+              <dd class="text-[#f2f2ef] sm:text-right">B.E. ECE Freshman &amp; Builder</dd>
+            </div>
+            <div class="flex flex-col sm:flex-row sm:justify-between gap-1 pb-2.5 border-b border-white/10">
+              <dt class="text-[#a1a8b3]">INSTITUTION</dt>
               <dd class="text-[#f2f2ef] sm:text-right">BITS Pilani, Dubai Campus</dd>
             </div>
             <div class="flex flex-col sm:flex-row sm:justify-between gap-1 pb-2.5 border-b border-white/10">
-              <dt class="text-[#a1a8b3]">MAJOR</dt>
-              <dd class="text-[#f2f2ef] sm:text-right">B.E. Electronics &amp; Comm. (ECE)</dd>
+              <dt class="text-[#a1a8b3]">FOCUS AREAS</dt>
+              <dd class="text-[#f2f2ef] sm:text-right">Real-Time · Decentralized · AI · ECE</dd>
             </div>
             <div class="flex flex-col sm:flex-row sm:justify-between gap-1 pb-2.5 border-b border-white/10">
               <dt class="text-[#a1a8b3]">LOCATION</dt>
               <dd class="text-[#f2f2ef] sm:text-right">Dubai, UAE</dd>
             </div>
-            <div class="flex flex-col sm:flex-row sm:justify-between gap-1 pb-2.5 border-b border-white/10">
-              <dt class="text-[#a1a8b3]">FOCUS AREAS</dt>
-              <dd class="text-[#f2f2ef] sm:text-right">Real-Time · P2P · Applied AI · ECE</dd>
-            </div>
             <div class="flex flex-col sm:flex-row sm:justify-between gap-1">
-              <dt class="text-[#a1a8b3]">AVAILABILITY</dt>
-              <dd class="text-emerald-300 sm:text-right">Open to Internships &amp; Collabs</dd>
+              <dt class="text-[#a1a8b3]">STATUS</dt>
+              <dd class="text-emerald-300 sm:text-right">Open to Internships &amp; Collaborations</dd>
             </div>
           </dl>
         </div>
@@ -1000,7 +972,7 @@
         <!-- Additional Non-Fork Public GitHub Repositories (Auto-Hydrated) -->
         <div id="extra-repos-wrap" class="hidden glass-card p-5 sm:p-6 space-y-3.5">
           <div class="flex items-center justify-between gap-2">
-            <div class="font-mono-code text-xs text-[#a1a8b3] uppercase tracking-wider">More Public Repositories</div>
+            <div class="font-mono-code text-xs text-[#a1a8b3] uppercase tracking-wider">Additional Public Repositories</div>
             <span class="font-mono-code text-[11px] text-[#6b7280]">Click any card to inspect</span>
           </div>
           <div id="extra-repos-list" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3"></div>
@@ -1032,17 +1004,21 @@
                 <span>@Krishna-Gudavalli</span>
               </a>
             </div>
-            <div class="grid grid-cols-3 gap-2.5 text-center font-mono-code">
-              <div class="rounded-lg bg-black/50 border border-white/10 p-3">
-                <div id="gh-repos" class="text-lg sm:text-xl font-bold text-[#f2f2ef]">3+</div>
-                <div class="text-[10px] text-[#a1a8b3] uppercase mt-0.5">Public Repos</div>
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 text-center font-mono-code">
+              <div class="rounded-lg bg-black/50 border border-white/10 p-2.5">
+                <div id="gh-repos" class="text-base sm:text-lg font-bold text-[#f2f2ef]">3+</div>
+                <div class="text-[10px] text-[#a1a8b3] uppercase mt-0.5">Repos</div>
               </div>
-              <div class="rounded-lg bg-black/50 border border-white/10 p-3">
-                <div id="gh-stars" class="text-lg sm:text-xl font-bold text-[#f2f2ef]">—</div>
-                <div class="text-[10px] text-[#a1a8b3] uppercase mt-0.5">Total Stars</div>
+              <div class="rounded-lg bg-black/50 border border-white/10 p-2.5">
+                <div id="gh-stars" class="text-base sm:text-lg font-bold text-[#f2f2ef]">—</div>
+                <div class="text-[10px] text-[#a1a8b3] uppercase mt-0.5">Stars</div>
               </div>
-              <div class="rounded-lg bg-black/50 border border-white/10 p-3 flex flex-col justify-center">
-                <div id="gh-top-langs" class="text-xs font-bold text-[#f2f2ef] truncate">TS · Py</div>
+              <div class="rounded-lg bg-black/50 border border-white/10 p-2.5">
+                <div id="gh-followers" class="text-base sm:text-lg font-bold text-[#f2f2ef]">—</div>
+                <div class="text-[10px] text-[#a1a8b3] uppercase mt-0.5">Followers</div>
+              </div>
+              <div class="rounded-lg bg-black/50 border border-white/10 p-2.5 flex flex-col justify-center">
+                <div id="gh-top-langs" class="text-[11px] font-bold text-[#f2f2ef] truncate">TS · Py</div>
                 <div class="text-[10px] text-[#a1a8b3] uppercase mt-1">Top Langs</div>
               </div>
             </div>
@@ -1185,7 +1161,7 @@
             </li>
             <li class="flex items-start gap-2.5">
               <span class="shrink-0">⚡</span>
-              <span><strong class="text-[#f2f2ef]">Hold Open Sky (350ms):</strong> Engages <strong class="text-[#f2f2ef]">Warp Drive</strong> star streaks (cancels immediately if you scroll).</span>
+              <span><strong class="text-[#f2f2ef]">Hold Open Sky:</strong> Engages <strong class="text-[#f2f2ef]">Warp Drive</strong> star streaks (cancels immediately if you scroll).</span>
             </li>
             <li class="flex items-center justify-between gap-2 pt-2 border-t border-white/10">
               <span><strong class="text-[#f2f2ef]">ASCII Density</strong> <span class="font-mono-code text-[10px]">(Key: D)</span></span>
@@ -1283,7 +1259,7 @@
     </div>
 
     <!-- =======================================================================
-         MODAL 3: HUMANIZED 1-PAGE ATS RESUME DRAWER (z-index: 50)
+         MODAL 3: HUMANIZED 1-PAGE ATS RESUME DRAWER
          ======================================================================= -->
     <div id="resume-modal" class="fixed inset-0 z-50 hidden">
       <div id="resume-backdrop" class="absolute inset-0 bg-black/75 backdrop-blur-sm"></div>
@@ -1348,7 +1324,7 @@
 
             <div class="space-y-1">
               <div class="flex flex-col sm:flex-row sm:justify-between gap-0.5">
-                <strong class="text-[#f2f2ef]">Nexus — Real-Time Collaborative &amp; AI Workspace</strong>
+                <strong class="text-[#f2f2ef]">Nexus — Decentralized &amp; Real-Time Software Platform</strong>
                 <span class="font-mono-code text-xs text-[#a1a8b3]">TypeScript · Next.js · Real-Time · AI</span>
               </div>
               <ul class="list-disc pl-5 text-xs space-y-1 text-[#d1d5db]">
@@ -1415,28 +1391,28 @@
         const ctx = canvas.getContext('2d', { alpha: false });
         if (!ctx) return;
 
-        // Exact 2D Nyan Cat + Pop-Tart + 6-Band Rainbow + Celestial Palette
+        // Exact 2D Nyan Cat + Pop-Tart + 6-Band Rainbow + Celestial Palette (No Christmas colors)
         const PALETTE = [
           '#020305', // 0: Obsidian Black Sky
           '#343D52', // 1: Crisp Outer Rim (visible on black sky, occludes rainbow)
-          '#080A0F', // 2: Deep Obsidian Internal Outline (eyes, nose, 'w' mouth, chin, paw dividers)
-          '#969DA9', // 3: Main Cool Grey Fur
-          '#BDC4D0', // 4: Soft Fur Highlight
-          '#6F7685', // 5: Lower Fur Shadow
-          '#D89AA8', // 6: Dusky-Pink Inner Ear
-          '#FF99A4', // 7: Rosy Pink Cheek
-          '#D8FBFF', // 8: Cyan-White Eye Glint
-          '#F5C694', // 9: Pop-Tart Toasted Golden-Tan Crust
-          '#D49A6A', // 10: Pop-Tart Shaded Lower Crust
-          '#FF99CC', // 11: Pop-Tart Pastel Pink Frosting
-          '#FF2E88', // 12: Pop-Tart Magenta Sprinkle
+          '#0d1015', // 2: Deep Obsidian Internal Outline (eyes, nose, 'w' mouth, chin, paw dividers)
+          '#9fa6b2', // 3: Main Cool Grey Fur
+          '#bdc4d0', // 4: Soft Fur Highlight
+          '#58606d', // 5: Lower Fur Shadow
+          '#d98da1', // 6: Dusky-Pink Inner Ear
+          '#ff8aa8', // 7: Rosy Pink Cheek
+          '#c8f8ff', // 8: Cyan-White Eye Glint
+          '#f4c58e', // 9: Pop-Tart Toasted Golden-Tan Crust
+          '#d89b5e', // 10: Pop-Tart Shaded Lower Crust
+          '#ff99cc', // 11: Pop-Tart Pastel Pink Frosting
+          '#ff2e88', // 12: Pop-Tart Magenta Sprinkle
           '#382032', // 13: Cast Shadow on Frosting under Paws
           '#FF1E1E', // 14: Rainbow Red
           '#FF8800', // 15: Rainbow Orange
           '#FFEE00', // 16: Rainbow Yellow
-          '#22DD33', // 17: Rainbow Green
+          '#33DD33', // 17: Rainbow Green
           '#2299FF', // 18: Rainbow Blue
-          '#8833FF', // 19: Rainbow Purple
+          '#7733FF', // 19: Rainbow Purple
           '#FFFFFF', // 20: Bright Star / Comet Core
           '#7DF9FF', // 21: Cyan Comet / Meteor / Warp / Overdrive Glint
           '#FFD166', // 22: Gold Meteor
@@ -1598,9 +1574,24 @@
           }
         }
 
+        function getViewport() {
+          const w = window.innerWidth || document.documentElement.clientWidth || 1280;
+          const h = window.innerHeight || document.documentElement.clientHeight || 720;
+          return { w: Math.max(320, w), h: Math.max(240, h) };
+        }
+
+        function isMobile() {
+          return getViewport().w <= 768;
+        }
+
+        function isMobileLandscape() {
+          const vp = getViewport();
+          return vp.w <= 900 && vp.h <= 520 && vp.w > vp.h;
+        }
+
         function initStars() {
           state.stars.length = 0;
-          const count = isMobile() ? 22 : (state.width < 640 ? 34 : 64);
+          const count = isMobile() ? 22 : (state.width < 1024 ? 42 : 64);
           for (let i = 0; i < count; i++) {
             state.stars.push({
               x: Math.random(),
@@ -1612,32 +1603,20 @@
           }
         }
 
-        function getViewport() {
-          const w = window.innerWidth || document.documentElement.clientWidth || 1280;
-          const h = window.innerHeight || document.documentElement.clientHeight || 720;
-          return { w: Math.max(320, w), h: Math.max(240, h) };
-        }
-
-        const isMobile = () => getViewport().w <= 768;
-        const isMobileLandscape = () => {
-          const vp = getViewport();
-          return vp.w <= 900 && vp.h <= 500 && vp.w > vp.h;
-        };
-
         function resize(force) {
           const vp = getViewport();
           const mobileNow = vp.w <= 768;
-          const mobileLand = vp.w <= 900 && vp.h <= 500 && vp.w > vp.h;
+          const mobileLand = vp.w <= 900 && vp.h <= 520 && vp.w > vp.h;
           const isTouch = 'ontouchstart' in window || navigator.maxTouchPoints > 0;
 
-          // Eliminate mobile browser URL-bar resize flash/stutter (< 120px height delta)
+          // Ignore mobile browser URL-bar height shifts (< 120px) to prevent resize jitter
           if (!force && (mobileNow || isTouch) && vp.w === state.lastResizeW && Math.abs(vp.h - state.lastResizeH) < 120) {
             return;
           }
           state.lastResizeW = vp.w;
           state.lastResizeH = vp.h;
 
-          // Cap DPR at 1.25 strictly on mobile for 60 FPS & battery savings; desktop stays <= 2
+          // Cap DPR at 1.25 strictly on mobile; desktop stays crisp <= 2
           state.dpr = Math.min(window.devicePixelRatio || 1, (mobileNow || mobileLand) ? 1.25 : 2);
           state.width = vp.w;
           state.height = vp.h;
@@ -1650,7 +1629,6 @@
             cellW = cellH * 0.55;
             fontSize = cellH * 0.90;
           } else if (mobileNow) {
-            // Dynamically size 28x28 cat so it stays bold, centered, and unobstructed inside the 38svh window
             const maxCellW = (state.width * 0.90) / 56;
             const maxCellH = (state.height * 0.38) / 28;
             cellH = Math.max(7.6, Math.min(11.4, Math.min(maxCellH, maxCellW / 0.55)));
@@ -1727,7 +1705,7 @@
           if (state.hooks.onCelestial) state.hooks.onCelestial(false);
         }
 
-        function triggerShower() {
+        function triggerMeteorShower() {
           state.showerQueue = 16 + Math.floor(Math.random() * 9);
           state.showerCooldown = 0;
           state.nextShowerAt = state.time + 60 + Math.random() * 60;
@@ -1818,6 +1796,9 @@
           const t = state.time;
           const speedMult = (state.overdrive ? 1.85 : 1.0) + state.warpFactor * 2.5;
           const pairs = state.density === 'retro' ? PAIRS_RETRO : PAIRS_ULTRA;
+          const mobileNow = isMobile();
+          const landscapeMobileNow = isMobileLandscape();
+          const portraitMobileNow = mobileNow && !landscapeMobileNow;
 
           // 1. Multi-Frame 4-Point Cross-Stars & Warp Streaks
           for (let i = 0; i < state.stars.length; i++) {
@@ -1858,8 +1839,6 @@
           }
 
           // 2. Adaptive Framing for Sitting Nyan Cat
-          const landscapeMobileNow = isMobileLandscape();
-          const portraitMobileNow = isMobile() && !landscapeMobileNow;
           const paraC = Math.round((state.smoothMouseX - 0.5) * (portraitMobileNow ? 1 : 5));
           const paraR = Math.round((state.smoothMouseY - 0.5) * (portraitMobileNow ? 1 : 2));
           const bobR = Math.round(Math.sin(t * 3.0 * speedMult) * 0.85);
@@ -2000,7 +1979,7 @@
               const ch = k < 4 ? 61 : k < 8 ? 45 : 46;
               setCell(tc, tr, m.color, ch);
             }
-            if (m.icy && Math.random() > 0.62 && state.sparkles.length < (isMobile() ? 14 : 36)) {
+            if (m.icy && Math.random() > 0.62 && state.sparkles.length < (mobileNow ? 14 : 36)) {
               state.sparkles.push({ c: m.c, r: m.r, life: 0.42 });
             }
           }
@@ -2012,7 +1991,7 @@
             else setCell(Math.floor(sp.c), Math.floor(sp.r), 21, 46);
           }
 
-          // 8. Paint Obsidian Black Radial Depth + Color-Batched ASCII Flush
+          // 8. Paint Obsidian Black Radial Depth + Batched ASCII Flush
           const glowX = (originCol + CAT_W) * state.cellW;
           const glowY = (originRow + CAT_H * 0.5) * state.cellH;
           const grad = ctx.createRadialGradient(
@@ -2024,8 +2003,8 @@
           ctx.fillStyle = grad;
           ctx.fillRect(0, 0, state.width, state.height);
 
-          if (isMobile() || isMobileLandscape()) {
-            // Mobile-only horizontal run coalescing + zero shadowBlur for locked 60 FPS & low battery draw
+          if (mobileNow || landscapeMobileNow) {
+            // Mobile-only horizontal run coalescing + zero shadowBlur for 60 FPS & battery savings
             ctx.shadowBlur = 0;
             for (let r = 0; r < rows; r++) {
               const rowOff = r * cols;
@@ -2128,13 +2107,6 @@
           if (hint) hint.style.opacity = window.scrollY > 30 ? '0' : '1';
         }, { passive: true });
 
-        window.addEventListener('scroll', () => {
-          const maxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
-          state.scrollProgress = Math.min(1, Math.max(0, window.scrollY / maxScroll));
-          const bar = document.getElementById('scroll-progress-bar');
-          if (bar) bar.style.width = `${(state.scrollProgress * 100).toFixed(2)}%`;
-        }, { passive: true });
-
         // Desktop hold-for-350ms Warp Drive & Cat Click
         let mouseHoldTimer = null;
         window.addEventListener('mousedown', (e) => {
@@ -2146,6 +2118,15 @@
             mouseHoldTimer = setTimeout(() => { state.warpHold = true; }, 350);
           }
         });
+        window.addEventListener('mouseup', () => {
+          clearTimeout(mouseHoldTimer);
+          state.warpHold = false;
+        });
+        window.addEventListener('mouseleave', () => {
+          clearTimeout(mouseHoldTimer);
+          state.warpHold = false;
+        });
+
         // Mobile touch-safe 400ms stationary hold for Warp Drive (cancels immediately on > 8px movement)
         let touchHoldTimer = null;
         let touchX0 = 0;
@@ -2208,20 +2189,14 @@
           }
         } catch (e) {}
 
-        // Public SkyEngine API for Info Card & Audio Hooks
+        // Public SkyEngine API
         window.SkyEngine = {
-          get nextCometSec() {
-            return Math.max(0, Math.ceil(state.nextCometAt - state.time));
-          },
-          get nextShowerSec() {
-            return Math.max(0, Math.ceil(state.nextShowerAt - state.time));
-          },
           triggerComet,
-          triggerShower,
-          toggleOverdrive,
-          triggerWarp() {
+          triggerMeteorShower,
+          triggerWarpBurst() {
             state.warpBurst = 2.6;
           },
+          toggleOverdrive,
           setDensity(mode) {
             if (mode === 'auto' || mode === 'ultra' || mode === 'retro') {
               state.density = mode;
@@ -2237,6 +2212,12 @@
             state.density = next;
             resize(true);
             return next;
+          },
+          getTimers() {
+            return {
+              nextCometSec: Math.max(0, Math.ceil(state.nextCometAt - state.time)),
+              nextShowerSec: Math.max(0, Math.ceil(state.nextShowerAt - state.time))
+            };
           },
           setHooks(h) {
             Object.assign(state.hooks, h || {});
@@ -2279,9 +2260,9 @@
               liveUrl: '',
               showLiveCta: false,
               ascii: '  (o)--(o)\n   \\ /\\ /\n  (o)--(o)',
-              summary: 'Real-time collaborative and AI-assisted workspace & developer tool focused on fast, unified workflows.',
+              summary: 'Decentralized & real-time software platform built for fast, unified developer workflows and low-latency state sync.',
               bullets: [
-                'Unifies collaborative state and AI-assisted developer utilities in one fast workspace.',
+                'Unifies real-time collaborative state and AI-assisted developer utilities in one fast workspace.',
                 'Built for low-latency responsiveness and modular tool extensibility.'
               ],
               deepDive: {
@@ -2352,7 +2333,7 @@
         const GITHUB_SVG = '<svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg>';
 
         /* ---------------------------------------------------------------------
-           2. SAFE HELPERS (HTML ESCAPING, URL NORMALIZATION, TOAST, CLIPBOARD)
+           2. SAFE HELPERS
            --------------------------------------------------------------------- */
         function escHtml(str) {
           return String(str == null ? '' : str)
@@ -2372,6 +2353,10 @@
 
         function normalizeRepoKey(name) {
           return String(name || '').toLowerCase().replace(/[-_\s]/g, '');
+        }
+
+        function isMobileViewport() {
+          return (window.innerWidth || document.documentElement.clientWidth || 1280) <= 768;
         }
 
         let toastTimer = null;
@@ -2523,7 +2508,7 @@
               }
             } catch (e) {}
 
-            // 6. Refresh all UI indicators immediately
+            // 6. Refresh all UI indicators
             this.updateUI();
           },
 
@@ -2565,90 +2550,74 @@
             this.startLoop();
             this.updateUI();
           },
-          const isMobile = () => (window.innerWidth || document.documentElement.clientWidth || 1280) <= 768;
 
-          const syncMobileScrollLock = () => {
-            const drawerOpen = Boolean(mobileDrawer && !mobileDrawer.classList.contains('hidden'));
-            const infoOpen = Boolean(infoModal && !infoModal.classList.contains('hidden'));
-            const projOpen = Boolean(projectModal && !projectModal.classList.contains('hidden'));
-            const resOpen = Boolean(resumeModal && !resumeModal.classList.contains('hidden'));
-            const audioOpen = Boolean(isMobile() && audioPopover && !audioPopover.classList.contains('hidden'));
-            document.body.classList.toggle('mobile-scroll-lock', isMobile() && (drawerOpen || infoOpen || projOpen || resOpen || audioOpen));
-          };
+          toggle() {
+            if (audioState.isPlaying && !audioState.isMuted) {
+              this.mute();
+            } else {
+              this.unmute();
+            }
+          },
 
-          const setAudioPopover = (open) => {
-            if (!audioPopover) return;
-            audioPopover.classList.toggle('hidden', !open);
-            if (audioBackdrop) audioBackdrop.classList.toggle('hidden', !open);
-            if (audioSettingsBtn) audioSettingsBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
-            syncMobileScrollLock();
-          };
+          switchMode() {
+            audioState.mode = audioState.mode === 'chill' ? 'arcade' : 'chill';
+            audioState.step = 0;
+            if (audioState.isPlaying && !audioState.isMuted) {
+              try {
+                if (audioState.ctx && audioState.delayFeedbackGain) {
+                  audioState.delayFeedbackGain.gain.setValueAtTime(
+                    audioState.mode === 'chill' ? 0.25 : 0.08,
+                    audioState.ctx.currentTime
+                  );
+                }
+              } catch (e) {}
+              this.startLoop();
+            }
+            this.updateUI();
+          },
 
-          const projectModal = document.getElementById('project-modal');
-          const origCloseProjectModal = closeProjectModal;
-          const closeProjectModalAndUnlock = () => {
-            origCloseProjectModal();
-            syncMobileScrollLock();
-          };
+          setVolume(val) {
+            audioState.volume = Math.max(0, Math.min(1, val));
+            if (audioState.isPlaying && !audioState.isMuted && audioState.ctx && audioState.masterGain) {
+              try {
+                audioState.masterGain.gain.setValueAtTime(audioState.volume * 0.26, audioState.ctx.currentTime);
+              } catch (e) {}
+            }
+          },
 
-          if (audioMuteBtn) audioMuteBtn.addEventListener('click', () => SoundEngine.toggle());
-          if (btnPopoverMute) btnPopoverMute.addEventListener('click', () => SoundEngine.toggle());
-          if (audioSettingsBtn) audioSettingsBtn.addEventListener('click', (e) => {
-            e.stopPropagation();
-            setAudioPopover(audioPopover && audioPopover.classList.contains('hidden'));
-          });
-          if (btnCloseAudio) btnCloseAudio.addEventListener('click', () => setAudioPopover(false));
-          if (audioBackdrop) audioBackdrop.addEventListener('click', () => setAudioPopover(false));
-          if (btnAudioMode) btnAudioMode.addEventListener('click', () => SoundEngine.switchMode());
-          if (volSlider) volSlider.addEventListener('input', (e) => {
-            const val = parseInt(e.target.value, 10) || 0;
-            if (volPct) volPct.textContent = val + '%';
-            SoundEngine.setVolume(val / 100);
-          });
+          playTone(freq, dur, type, vol, delaySec, sendToDelay) {
+            if (!audioState.isPlaying || audioState.isMuted || !audioState.ctx || !audioState.masterGain) return;
+            try {
+              const ctx = audioState.ctx;
+              const t0 = ctx.currentTime + (delaySec || 0);
+              const osc = ctx.createOscillator();
+              const gain = ctx.createGain();
+              const filter = ctx.createBiquadFilter();
 
-          // Close desktop audio popover when clicking outside
-          document.addEventListener('click', (e) => {
-            if (!audioPopover || audioPopover.classList.contains('hidden')) return;
-            if (e.target && (e.target.closest('#audio-popover') || e.target.closest('#audio-settings-btn'))) return;
-            setAudioPopover(false);
-          });
+              osc.type = type || 'sine';
+              osc.frequency.setValueAtTime(freq, t0);
 
-          // Mobile Navigation Drawer
-          const mobileDrawer = document.getElementById('mobile-nav-drawer');
-          const mobileBackdrop = document.getElementById('mobile-nav-backdrop');
-          const btnMobileMenu = document.getElementById('btn-mobile-menu');
-          const btnMobileAudioToggle = document.getElementById('btn-mobile-audio-toggle');
-          const btnMobileAudioMode = document.getElementById('btn-mobile-audio-mode');
-          const setMobileMenu = (open) => {
-            if (!mobileDrawer) return;
-            mobileDrawer.classList.toggle('hidden', !open);
-            if (btnMobileMenu) btnMobileMenu.setAttribute('aria-expanded', open ? 'true' : 'false');
-            syncMobileScrollLock();
-          };
-          if (btnMobileMenu) btnMobileMenu.addEventListener('click', () => setMobileMenu(mobileDrawer.classList.contains('hidden')));
-          if (mobileBackdrop) mobileBackdrop.addEventListener('click', () => setMobileMenu(false));
-          if (btnMobileAudioToggle) btnMobileAudioToggle.addEventListener('click', () => SoundEngine.toggle());
-          if (btnMobileAudioMode) btnMobileAudioMode.addEventListener('click', () => SoundEngine.switchMode());
-          document.querySelectorAll('.mobile-nav-link').forEach((link) => {
-            link.addEventListener('click', () => setMobileMenu(false));
-          });
+              filter.type = 'lowpass';
+              filter.frequency.setValueAtTime(audioState.mode === 'chill' ? 1400 : 2800, t0);
 
-          // Info Card Modal & Live Celestial Countdowns
-          const infoModal = document.getElementById('info-modal');
-          const infoBackdrop = document.getElementById('info-backdrop');
-          const btnInfoCard = document.getElementById('btn-info-card');
-          const btnCloseInfo = document.getElementById('btn-close-info');
-          const btnDetailToggle = document.getElementById('btn-detail-toggle');
-          const btnTriggerComet = document.getElementById('btn-trigger-comet');
-          const btnTriggerShower = document.getElementById('btn-trigger-shower');
-          const btnTriggerWarp = document.getElementById('btn-trigger-warp');
+              gain.gain.setValueAtTime(0.0001, t0);
+              gain.gain.linearRampToValueAtTime(vol, t0 + 0.025);
+              gain.gain.exponentialRampToValueAtTime(0.0001, t0 + dur);
 
-          const setInfoModal = (open) => {
-            if (!infoModal) return;
-            infoModal.classList.toggle('hidden', !open);
-            infoModal.classList.toggle('flex', open);
-            syncMobileScrollLock();
-          };
+              osc.connect(filter);
+              filter.connect(gain);
+              gain.connect(audioState.masterGain);
+              if (sendToDelay && audioState.delayNode) {
+                gain.connect(audioState.delayNode);
+              }
+
+              audioState.activeNodes.add(osc);
+              osc.onended = () => {
+                audioState.activeNodes.delete(osc);
+                try { osc.disconnect(); } catch (e) {}
+                try { filter.disconnect(); } catch (e) {}
+                try { gain.disconnect(); } catch (e) {}
+              };
 
               osc.start(t0);
               osc.stop(t0 + dur + 0.04);
@@ -2714,7 +2683,27 @@
         };
 
         /* ---------------------------------------------------------------------
-           4. PROJECT DEEP-DIVE MODAL & PROJECT RENDERING
+           4. MOBILE BODY SCROLL LOCK HELPER
+           --------------------------------------------------------------------- */
+        function syncMobileScrollLock() {
+          const mobileDrawer = document.getElementById('mobile-nav-drawer');
+          const infoModal = document.getElementById('info-modal');
+          const projectModal = document.getElementById('project-modal');
+          const resumeModal = document.getElementById('resume-modal');
+          const audioPopover = document.getElementById('audio-popover');
+
+          const anyOpen =
+            Boolean(mobileDrawer && !mobileDrawer.classList.contains('hidden')) ||
+            Boolean(infoModal && !infoModal.classList.contains('hidden')) ||
+            Boolean(projectModal && !projectModal.classList.contains('hidden')) ||
+            Boolean(resumeModal && !resumeModal.classList.contains('hidden')) ||
+            Boolean(isMobileViewport() && audioPopover && !audioPopover.classList.contains('hidden'));
+
+          document.body.classList.toggle('mobile-scroll-lock', isMobileViewport() && anyOpen);
+        }
+
+        /* ---------------------------------------------------------------------
+           5. PROJECT DEEP-DIVE MODAL & PROJECT RENDERING
            --------------------------------------------------------------------- */
         const projectRegistry = new Map();
 
@@ -2782,6 +2771,7 @@
 
           modal.classList.remove('hidden');
           modal.classList.add('flex');
+          syncMobileScrollLock();
         }
 
         function closeProjectModal() {
@@ -2789,6 +2779,7 @@
           if (!modal) return;
           modal.classList.add('hidden');
           modal.classList.remove('flex');
+          syncMobileScrollLock();
         }
 
         function renderProjects() {
@@ -2852,7 +2843,6 @@
             `;
           }).join('');
 
-          // Attach card click listeners (direct <a> clicks navigate normally!)
           grid.querySelectorAll('.project-card-clickable').forEach((card) => {
             const openIt = () => {
               const key = card.getAttribute('data-project-key');
@@ -2884,7 +2874,7 @@
         }
 
         /* ---------------------------------------------------------------------
-           5. SKILLS, ASCII HEATMAP & LIVE GITHUB API HYDRATION
+           6. SKILLS, ASCII HEATMAP & LIVE GITHUB API HYDRATION
            --------------------------------------------------------------------- */
         const SKILL_GROUPS = [
           {
@@ -3006,7 +2996,9 @@
               .then((u) => {
                 if (!u) return;
                 const rEl = document.getElementById('gh-repos');
+                const fEl = document.getElementById('gh-followers');
                 if (rEl && typeof u.public_repos === 'number') rEl.textContent = String(u.public_repos);
+                if (fEl && typeof u.followers === 'number') fEl.textContent = String(u.followers);
               })
               .catch(() => {});
 
@@ -3021,7 +3013,7 @@
 
                 repos.forEach((repo) => {
                   const normName = normalizeRepoKey(repo.name || '');
-                  // Strictly exclude deprecated placeholders
+                  // Strictly exclude deprecated projects
                   if (
                     normName.includes('esp32') ||
                     normName.includes('tinyml') ||
@@ -3245,6 +3237,7 @@
             audioPopover.classList.toggle('hidden', !open);
             if (audioBackdrop) audioBackdrop.classList.toggle('hidden', !open);
             if (audioSettingsBtn) audioSettingsBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+            syncMobileScrollLock();
           };
 
           if (audioMuteBtn) audioMuteBtn.addEventListener('click', () => SoundEngine.toggle());
@@ -3262,7 +3255,6 @@
             SoundEngine.setVolume(val / 100);
           });
 
-          // Close desktop audio popover when clicking outside
           document.addEventListener('click', (e) => {
             if (!audioPopover || audioPopover.classList.contains('hidden')) return;
             if (e.target && (e.target.closest('#audio-popover') || e.target.closest('#audio-settings-btn'))) return;
@@ -3273,13 +3265,21 @@
           const mobileDrawer = document.getElementById('mobile-nav-drawer');
           const mobileBackdrop = document.getElementById('mobile-nav-backdrop');
           const btnMobileMenu = document.getElementById('btn-mobile-menu');
+          const btnMobileAudioToggle = document.getElementById('btn-mobile-audio-toggle');
+          const btnMobileAudioMode = document.getElementById('btn-mobile-audio-mode');
+          const btnMobileInfo = document.getElementById('btn-mobile-info');
+
           const setMobileMenu = (open) => {
             if (!mobileDrawer) return;
             mobileDrawer.classList.toggle('hidden', !open);
             if (btnMobileMenu) btnMobileMenu.setAttribute('aria-expanded', open ? 'true' : 'false');
+            syncMobileScrollLock();
           };
+
           if (btnMobileMenu) btnMobileMenu.addEventListener('click', () => setMobileMenu(mobileDrawer.classList.contains('hidden')));
           if (mobileBackdrop) mobileBackdrop.addEventListener('click', () => setMobileMenu(false));
+          if (btnMobileAudioToggle) btnMobileAudioToggle.addEventListener('click', () => SoundEngine.toggle());
+          if (btnMobileAudioMode) btnMobileAudioMode.addEventListener('click', () => SoundEngine.switchMode());
           document.querySelectorAll('.mobile-nav-link').forEach((link) => {
             link.addEventListener('click', () => setMobileMenu(false));
           });
@@ -3287,7 +3287,7 @@
           // Info Card Modal & Live Celestial Countdowns
           const infoModal = document.getElementById('info-modal');
           const infoBackdrop = document.getElementById('info-backdrop');
-          const btnInfoCard = document.getElementById('btn-info-card');
+          const infoBtn = document.getElementById('info-btn');
           const btnCloseInfo = document.getElementById('btn-close-info');
           const btnDetailToggle = document.getElementById('btn-detail-toggle');
           const btnTriggerComet = document.getElementById('btn-trigger-comet');
@@ -3298,13 +3298,20 @@
             if (!infoModal) return;
             infoModal.classList.toggle('hidden', !open);
             infoModal.classList.toggle('flex', open);
+            syncMobileScrollLock();
           };
 
           const formatDensityLabel = (d) => (d === 'ultra' ? 'Ultra' : d === 'retro' ? 'Retro' : 'Auto');
 
-          if (btnInfoCard) btnInfoCard.addEventListener('click', () => {
+          if (infoBtn) infoBtn.addEventListener('click', () => {
             SoundEngine.navTap();
             setAudioPopover(false);
+            setMobileMenu(false);
+            setInfoModal(true);
+          });
+          if (btnMobileInfo) btnMobileInfo.addEventListener('click', () => {
+            SoundEngine.navTap();
+            setMobileMenu(false);
             setInfoModal(true);
           });
           if (btnCloseInfo) btnCloseInfo.addEventListener('click', () => setInfoModal(false));
@@ -3325,20 +3332,21 @@
           });
           if (btnTriggerShower) btnTriggerShower.addEventListener('click', () => {
             setInfoModal(false);
-            if (window.SkyEngine) window.SkyEngine.triggerShower();
+            if (window.SkyEngine) window.SkyEngine.triggerMeteorShower();
             showToast('🌠 Meteor shower incoming!');
           });
           if (btnTriggerWarp) btnTriggerWarp.addEventListener('click', () => {
             setInfoModal(false);
-            if (window.SkyEngine) window.SkyEngine.triggerWarp();
+            if (window.SkyEngine) window.SkyEngine.triggerWarpBurst();
           });
 
           const tickCountdowns = () => {
-            if (!window.SkyEngine) return;
+            if (!window.SkyEngine || !window.SkyEngine.getTimers) return;
+            const timers = window.SkyEngine.getTimers();
             const cEl = document.getElementById('cd-comet');
             const sEl = document.getElementById('cd-shower');
-            if (cEl) cEl.textContent = window.SkyEngine.nextCometSec + 's';
-            if (sEl) sEl.textContent = window.SkyEngine.nextShowerSec + 's';
+            if (cEl) cEl.textContent = timers.nextCometSec + 's';
+            if (sEl) sEl.textContent = timers.nextShowerSec + 's';
           };
           tickCountdowns();
           setInterval(tickCountdowns, 1000);
@@ -3346,16 +3354,8 @@
           // Project Deep-Dive Modal Close Wiring
           const pmBackdrop = document.getElementById('project-modal-backdrop');
           const btnClosePm = document.getElementById('btn-close-project-modal');
-          if (pmBackdrop) pmBackdrop.addEventListener('click', closeProjectModalAndUnlock);
-          if (btnClosePm) btnClosePm.addEventListener('click', closeProjectModalAndUnlock);
-
-          // Lock mobile body scroll whenever Project Deep-Dive modal opens
-          if (projectModal && typeof MutationObserver === 'function') {
-            try {
-              const pmObs = new MutationObserver(syncMobileScrollLock);
-              pmObs.observe(projectModal, { attributes: true, attributeFilter: ['class'] });
-            } catch (e) {}
-          }
+          if (pmBackdrop) pmBackdrop.addEventListener('click', closeProjectModal);
+          if (btnClosePm) btnClosePm.addEventListener('click', closeProjectModal);
 
           // Resume Drawer Wiring
           const resumeModal = document.getElementById('resume-modal');
@@ -3369,11 +3369,25 @@
             syncMobileScrollLock();
           };
 
-          window.addEventListener('resize', syncMobileScrollLock);
+          ['resume-btn', 'btn-mobile-resume', 'btn-open-resume', 'btn-open-resume-2'].forEach((id) => {
+            const btn = document.getElementById(id);
+            if (btn) {
+              btn.addEventListener('click', () => {
+                SoundEngine.navTap();
+                setMobileMenu(false);
+                setAudioPopover(false);
+                setResumeModal(true);
+              });
+            }
+          });
+
+          if (btnCloseResume) btnCloseResume.addEventListener('click', () => setResumeModal(false));
           if (resumeBackdrop) resumeBackdrop.addEventListener('click', () => setResumeModal(false));
           if (btnPrintResume) btnPrintResume.addEventListener('click', () => {
             try { window.print(); } catch (e) {}
           });
+
+          window.addEventListener('resize', syncMobileScrollLock);
 
           // Copy Email Button
           const btnCopyEmail = document.getElementById('btn-copy-email');
@@ -3394,7 +3408,7 @@
           window.addEventListener('keydown', (e) => {
             if (e.key === 'Escape') {
               setInfoModal(false);
-              closeProjectModalAndUnlock();
+              closeProjectModal();
               setResumeModal(false);
               setMobileMenu(false);
               setAudioPopover(false);
